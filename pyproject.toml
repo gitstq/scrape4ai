@@ -1,0 +1,95 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scrape4ai"
+version = "1.0.0"
+description = "Lightweight zero-dependency AI web scraper for LLM and RAG pipelines"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "gitstq", email = "gitstq@users.noreply.github.com"}
+]
+keywords = [
+    "web-scraper", "scraper", "crawler", "web-crawler",
+    "llm", "rag", "markdown", "html", "async",
+    "ai-tools", "content-extraction", "web-scraping",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Text Processing :: Markup :: HTML",
+    "Typing :: Typed",
+]
+requires-python = ">=3.8"
+
+dependencies = []
+
+[project.optional-dependencies]
+async = ["aiohttp>=3.9.0"]
+sync = ["httpx>=0.25.0"]
+all = ["aiohttp>=3.9.0", "httpx>=0.25.0"]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.1.0",
+    "mypy>=1.7.0",
+    "types-requests>=2.31.0",
+]
+
+[project.scripts]
+scrape4ai = "scrape4ai.cli:main"
+scrape4ai-crawl = "scrape4ai.cli:cmd_crawl"
+scrape4ai-doctor = "scrape4ai.cli:cmd_doctor"
+
+[project.urls]
+Homepage = "https://github.com/gitstq/scrape4ai"
+Repository = "https://github.com/gitstq/scrape4ai"
+Documentation = "https://github.com/gitstq/scrape4ai#readme"
+Issues = "https://github.com/gitstq/scrape4ai/issues"
+Changelog = "https://github.com/gitstq/scrape4ai/releases"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["scrape4ai*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py38"
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # Pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+]
+ignore = [
+    "E501",  # line too long (handled by formatter)
+    "B008",  # do not perform function calls in argument defaults
+]
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_ignores = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-ra -q"
